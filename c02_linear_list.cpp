@@ -1,9 +1,9 @@
 #include <iostream>
 
-#define kMaxSize 10
+#define MAXSIZE 10
 
 /**
- * 销毁需验空
+ * 销毁和二次解引用需验空
  * 取值、插入和删除看范围
  * 查找报结果
  */
@@ -16,8 +16,8 @@ struct SequentialList {
 };
 
 //顺序表的初始化
-void InitiateSequentialList(SequentialList& list) {
-    list.element = new int[kMaxSize]();
+void InitializeSequentialList(SequentialList& list) {
+    list.element = new int[MAXSIZE]();
     list.length = 0;
 }
 
@@ -25,6 +25,8 @@ void InitiateSequentialList(SequentialList& list) {
 bool DestroySequentialList(SequentialList& list) {
     if (list.element) {
         delete[] list.element;
+        list.element = nullptr;
+        list.length = 0;
         return true;
     } else {
         std::cerr << "Empty sequential list." << '\n';
@@ -43,12 +45,12 @@ void CreateSequentialList(SequentialList& list) {
 
 //判断顺序表是否为空
 bool JudgeSequentialListIsEmpty(const SequentialList& list) {
-    return static_cast<bool>(list.length);
+    return !static_cast<bool>(list.length);
 }
 
 //顺序表的取值
 int GetElementsInSequentialList(const SequentialList& list, int pos, int& elem) {
-    if (pos < 1 || pos > kMaxSize) {
+    if (pos < 1 || pos > list.length) {
         std::cerr << "Out of range." << '\n';
         return false;
     }
@@ -70,7 +72,7 @@ bool LocateElementsInSequentialList(const SequentialList& list, int elem, int& p
 
 //顺序表的插入
 bool InsertElementsInSequentialList(SequentialList& list, int pos, int elem) {
-    if (list.length > kMaxSize) {
+    if (list.length >= MAXSIZE) {
         std::cerr << "Have no space to insert elements." << '\n';
         return false;
     }
@@ -79,24 +81,25 @@ bool InsertElementsInSequentialList(SequentialList& list, int pos, int elem) {
         return false;
     }
     for (int idx = list.length; idx >= pos; --idx) {
-        list.element[idx - 1] = list.element[idx];
+        list.element[idx] = list.element[idx - 1];
     }
-    list.element[pos] = elem;
+    list.element[pos - 1] = elem;
     list.length++;
     return true;
 }
 
 //顺序表的删除
-bool RemovelementsInSequentialList(SequentialList& list, int pos) {
+bool RemoveElementsInSequentialList(SequentialList& list, int pos) {
     if (list.length == 0) {
         std::cerr << "Have no space to remove elements;" << '\n';
+        return false;
     }
     if (pos < 1 || pos > list.length) {
         std::cerr << "Wrong remove position." << '\n';
         return false;
     }
     for (int idx = pos; idx < list.length; ++idx) {
-        list.element[pos - 1] = list.element[pos];
+        list.element[idx - 1] = list.element[idx];
     }
     list.length--;
     return true;
@@ -110,8 +113,8 @@ struct SinglyLinkedListNode {
 typedef SinglyLinkedListNode* SinglyLinkedList;
 
 //单向链表的初始化
-void InitiateSinglyLinkedList(SinglyLinkedList& list) {
-    list = new SinglyLinkedListNode();
+void InitializeSinglyLinkedList(SinglyLinkedList& list) {
+    list = new SinglyLinkedListNode;
     list->next = nullptr;
 }
 
@@ -144,7 +147,7 @@ bool JudgeSinglyLinkedListIsEmpty(const SinglyLinkedList& list) {
 
 //单向链表的销毁
 bool DestroySinglyLinkedList(SinglyLinkedList& list) {
-    if (JudgeSinglyLinkedListIsEmpty(list)) {
+    if (!list) {
         std::cerr << "Empty singly linked list." << '\n';
         return false;
     }
@@ -170,7 +173,7 @@ int GetLengthOfSinglyLinkedList(const SinglyLinkedList& list) {
 //单向链表的取值
 bool GetElementsInSinglyLinkedList(const SinglyLinkedList& list, int pos, int& elem) {
     SinglyLinkedListNode* now_node = list;
-    if ((pos < 1) && (pos > GetLengthOfSinglyLinkedList(list))) {
+    if ((pos < 1) || (pos > GetLengthOfSinglyLinkedList(list))) {
         std::cerr << "Out of range." << '\n';
         return false;
     }
@@ -185,7 +188,7 @@ bool GetElementsInSinglyLinkedList(const SinglyLinkedList& list, int pos, int& e
 bool LocateElementsInSinglyLinkedList(const SinglyLinkedList& list, int elem, int& pos) {
     SinglyLinkedListNode* now_node = list->next;
     int now_pos = 1;
-    while (!now_node) {
+    while (now_node) {
         if (now_node->data == elem) {
             pos = now_pos;
             return true;
@@ -200,13 +203,13 @@ bool LocateElementsInSinglyLinkedList(const SinglyLinkedList& list, int elem, in
 //单向链表的插入
 bool InsertElementsInSinglyLinkedList(SinglyLinkedList& list, int pos, int elem) {
     SinglyLinkedListNode* now_node = list;
-    if (pos <= 0) {
+    if (pos < 1) {
         std::cerr << "Wrong insert position." << '\n';
         return false;
     }
     for (int idx = 0; idx < pos - 1; ++idx) {
         now_node = now_node->next;
-        if (!now_node->next) {
+        if (!now_node) {
             std::cerr << "Wrong insert position." << '\n';
             return false;
         }
@@ -220,7 +223,7 @@ bool InsertElementsInSinglyLinkedList(SinglyLinkedList& list, int pos, int elem)
 
 //单向链表的删除
 bool RemoveElementsInSinglyLinkedList(SinglyLinkedList& list, int pos) {
-    if (pos <= 0) {
+    if (pos < 1) {
         std::cerr << "Wrong remove position." << '\n';
         return false;
     }
@@ -233,26 +236,145 @@ bool RemoveElementsInSinglyLinkedList(SinglyLinkedList& list, int pos) {
         }
     }
     SinglyLinkedListNode* remove_node = now_node->next;
-    now_node->next = now_node->next->next;
+    if (remove_node == nullptr) {
+        std::cerr << "Wrong remove position." << '\n';
+        return false;
+    }
+    now_node->next = remove_node->next;
     delete remove_node;
     remove_node = nullptr;
     return true;
 }
 
-//单向链表的合并
+//两个单向有序链表的合并
+void MergeTwoSinglyLinkedLists(SinglyLinkedList& list_a, SinglyLinkedList& list_b, SinglyLinkedList& list_c) {
+    SinglyLinkedListNode* now_node_of_a = list_a->next;
+    SinglyLinkedListNode* now_node_of_b = list_b->next;
+    SinglyLinkedListNode* now_node_of_c = list_a;
+    while (now_node_of_a && now_node_of_b) {
+        if (now_node_of_a->data <= now_node_of_b->data) {
+            now_node_of_c->next = now_node_of_a;
+            now_node_of_a = now_node_of_a->next;
+        } else {
+            now_node_of_c->next = now_node_of_b;
+            now_node_of_b = now_node_of_b->next;
+        }
+        now_node_of_c = now_node_of_c->next;
+    }
+    now_node_of_c->next = now_node_of_a ? now_node_of_a : now_node_of_b;
+    delete list_b;
+    list_b = nullptr;
+    list_c = list_a;
+}
 
 //循环链表的定义
+struct CircularSinglyLinkedListNode {
+    int data;
+    CircularSinglyLinkedListNode* next;
+};
+typedef CircularSinglyLinkedListNode* CircularSinglyLinkedList;
 
 //循环链表的初始化
+void InitializeCircularSinglyLinkedList(CircularSinglyLinkedList& list) {
+    list = new CircularSinglyLinkedListNode;
+    list->next = list;
+}
 
 //双向链表的定义
+struct DoublyLinkedListNode {
+    int data;
+    DoublyLinkedListNode* prior;
+    DoublyLinkedListNode* next;
+};
+typedef DoublyLinkedListNode* DoublyLinkedList;
 
 //双向链表的初始化
+void InitializeDoublyLinkedList(DoublyLinkedList& list) {
+    list = new DoublyLinkedListNode;
+    list->prior = nullptr;
+    list->next = nullptr;
+}
 
-//头插法创建单向链表
+//头插法创建双向链表
+void HeadCreateDoublyLinkedList(DoublyLinkedList& list, int length) {
+    for (int idx = 0; idx < length; ++idx) {
+        DoublyLinkedListNode* new_node = new DoublyLinkedListNode;
+        std::cin >> new_node->data;
+        new_node->prior = list;
+        new_node->next = list->next;
+        if (list->next) {
+            list->next->prior = new_node;
+        }
+        list->next = new_node;
+    }
+}
 
 //尾插法创建双向链表
+void TailCreateDoublyLinkedList(DoublyLinkedList& list, int length) {
+    DoublyLinkedListNode* tail = list;
+    for (int idx = 0; idx < length; ++idx) {
+        DoublyLinkedListNode* new_node = new DoublyLinkedListNode;
+        std::cin >> new_node->data;
+        new_node->prior = tail;
+        new_node->next = tail->next;
+        tail->next = new_node;
+        tail = tail->next;
+    }
+}
 
 //双向链表的插入
+bool InsertElementsInDoublyLinkedList(DoublyLinkedList& list, int pos, int elem) {
+    DoublyLinkedListNode* now_node = list;
+    if (pos < 1) {
+        std::cerr << "Wrong insert position." << '\n';
+        return false;
+    }
+    for (int idx = 0; idx < pos - 1; ++idx) {
+        now_node = now_node->next;
+        if (!now_node) {
+            std::cerr << "Wrong insert position." << '\n';
+            return false;
+        }
+    }
+    DoublyLinkedListNode* insert_node = new DoublyLinkedListNode;
+    insert_node->data = elem;
+    insert_node->prior = now_node;
+    insert_node->next = now_node->next;
+    now_node->next = insert_node;
+    if (insert_node->next) {
+        insert_node->next->prior = insert_node;
+    }
+    return true;
+}
 
 //双向链表的删除
+bool RemoveElementsInDoublyLinkedList(DoublyLinkedList& list, int pos) {
+    DoublyLinkedListNode* now_node = list;
+    if (pos < 1) {
+        std::cerr << "Wrong remove position." << '\n';
+        return false;
+    }
+    for (int idx = 0; idx < pos - 1; ++idx) {
+        now_node = now_node->next;
+        if (!now_node) {
+            std::cerr << "Wrong remove position." << '\n';
+            return false;
+        }
+    }
+    DoublyLinkedListNode* remove_node = now_node->next;
+    if (remove_node == nullptr) {
+        std::cerr << "Wrong remove position." << '\n';
+        return false;
+    }
+    now_node->next = remove_node->next;
+    if (remove_node->next) {
+        remove_node->next->prior = now_node;
+    }
+    delete remove_node;
+    remove_node = nullptr;
+    return true;
+}
+
+int main() {
+    return 0;
+}
