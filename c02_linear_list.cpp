@@ -10,32 +10,32 @@
 
 
 //顺序表的定义
-struct SequentialList {
+struct SequenceList {
     int* element;
     int length;
 };
 
 //顺序表的初始化
-void InitializeSequentialList(SequentialList& list) {
+void InitializeSequenceList(SequenceList& list) {
     list.element = new int[MAXSIZE]();
     list.length = 0;
 }
 
 //顺序表的销毁
-bool DestroySequentialList(SequentialList& list) {
+bool DestroySequenceList(SequenceList& list) {
     if (list.element) {
         delete[] list.element;
         list.element = nullptr;
         list.length = 0;
         return true;
     } else {
-        std::cerr << "Empty sequential list." << '\n';
+        std::cerr << "Empty sequence list." << '\n';
         return false;
     }
 }
 
 //顺序表的创建
-void CreateSequentialList(SequentialList& list) {
+void CreateSequenceList(SequenceList& list) {
     for (int idx = 0; idx < list.length; ++idx) {
         int elem;
         std::cin >> elem;
@@ -44,12 +44,12 @@ void CreateSequentialList(SequentialList& list) {
 }
 
 //判断顺序表是否为空
-bool JudgeSequentialListIsEmpty(const SequentialList& list) {
+bool JudgeIsSequenceListEmpty(const SequenceList& list) {
     return !static_cast<bool>(list.length);
 }
 
 //顺序表的取值
-int GetElementsInSequentialList(const SequentialList& list, int pos, int& elem) {
+bool GetElementsInSequenceList(const SequenceList& list, int pos, int& elem) {
     if (pos < 1 || pos > list.length) {
         std::cerr << "Out of range." << '\n';
         return false;
@@ -59,7 +59,7 @@ int GetElementsInSequentialList(const SequentialList& list, int pos, int& elem) 
 }
 
 //顺序表的查找
-bool LocateElementsInSequentialList(const SequentialList& list, int elem, int& pos) {
+bool LocateElementsInSequenceList(const SequenceList& list, int elem, int& pos) {
     for (int idx = 0; idx < list.length; ++idx) {
         if (list.element[idx] == elem) {
             pos = idx + 1;
@@ -71,7 +71,7 @@ bool LocateElementsInSequentialList(const SequentialList& list, int elem, int& p
 }
 
 //顺序表的插入
-bool InsertElementsInSequentialList(SequentialList& list, int pos, int elem) {
+bool InsertElementsInSequenceList(SequenceList& list, int pos, int elem) {
     if (list.length >= MAXSIZE) {
         std::cerr << "Have no space to insert elements." << '\n';
         return false;
@@ -89,7 +89,7 @@ bool InsertElementsInSequentialList(SequentialList& list, int pos, int elem) {
 }
 
 //顺序表的删除
-bool RemoveElementsInSequentialList(SequentialList& list, int pos) {
+bool RemoveElementsInSequenceList(SequenceList& list, int pos) {
     if (list.length == 0) {
         std::cerr << "Have no space to remove elements;" << '\n';
         return false;
@@ -141,7 +141,7 @@ void TailCreateSinglyLinkedList(SinglyLinkedList& list, int length) {
 }
 
 //判断单向链表是否为空
-bool JudgeSinglyLinkedListIsEmpty(const SinglyLinkedList& list) {
+bool JudgeIsSinglyLinkedListEmpty(const SinglyLinkedList& list) {
     return (!list->next);
 }
 
