@@ -10,7 +10,7 @@ struct SequenceStack {
 };
 
 //顺序栈的初始化
-void InitiateSequenceStack(SequenceStack& stack) {
+void InitializeSequenceStack(SequenceStack& stack) {
     stack.base = new int[MAXSIZE]();
     stack.top = stack.base;
     stack.size = MAXSIZE;
@@ -69,7 +69,7 @@ struct LinkStackNode {
 typedef LinkStackNode* LinkStack;
 
 //链栈的初始化
-void InitiateLinkStack(LinkStack& stack) {
+void InitializeLinkStack(LinkStack& stack) {
     stack = new LinkStackNode;
     stack->next = nullptr;
 }
